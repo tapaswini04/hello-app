@@ -10,18 +10,17 @@ public class HelloApp {
             return;
         }
 
-        // Use StringBuilder for efficient string construction
-        StringBuilder names = new StringBuilder();
+        StringBuilder nameBuilder = new StringBuilder();
 
-        // Enhanced for loop
+        // Enhanced for loop - always append delimiter
         for (String name : args) {
-            if (names.length() > 0) {
-                names.append(", ");
-            }
-            names.append(name);
+            nameBuilder.append(name).append(", ");
         }
 
-        // Final output
-        System.out.println("Hello, " + names.toString() + "!");
+        // Remove trailing ", "
+        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+
+        // Print final message
+        System.out.println("Hello, " + names + "!");
     }
 }
