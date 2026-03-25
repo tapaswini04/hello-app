@@ -4,23 +4,13 @@ public class HelloApp {
 
     public static void main(String[] args) {
 
-        // Default case
+        // Check if arguments are provided
         if (args.length == 0) {
             System.out.println("Hello, World!");
-            return;
+        } else {
+            // Use String.join() to concatenate names
+            String names = String.join(", ", args);
+            System.out.println("Hello, " + names + "!");
         }
-
-        StringBuilder nameBuilder = new StringBuilder();
-
-        // Enhanced for loop - always append delimiter
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-
-        // Remove trailing ", "
-        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
-
-        // Print final message
-        System.out.println("Hello, " + names + "!");
     }
 }
