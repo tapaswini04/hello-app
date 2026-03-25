@@ -2,25 +2,26 @@ package org.example;
 
 public class HelloApp {
 
+    public static void main(String[] args) {
 
-        public static void main(String[] args) {
-
-            String message;
-
-            // Check if arguments are provided
-            if (args.length > 0) {
-
-                // Join all names with comma and space
-                String joinedNames = String.join(", ", args);
-
-                message = "Hello, " + joinedNames + "!";
-            } else {
-                // Default value
-                message = "Hello, World!";
-            }
-
-            // Display output
-            System.out.println(message);
+        // Default case
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
+            return;
         }
-    }
 
+        // Use StringBuilder for efficient string construction
+        StringBuilder names = new StringBuilder();
+
+        // Enhanced for loop
+        for (String name : args) {
+            if (names.length() > 0) {
+                names.append(", ");
+            }
+            names.append(name);
+        }
+
+        // Final output
+        System.out.println("Hello, " + names.toString() + "!");
+    }
+}
